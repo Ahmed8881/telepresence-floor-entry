@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telepresence Floor Entry</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Telepresence Floor Entry</h1>
+    <p class="sub">Helping remote participants get heard in group talk</p>
+  </header>
+
+  <form id="join" aria-label="Join a session">
+    <label>Room <input id="room" required pattern="[A-Za-z0-9_\-]{1,32}" value="demo" autocomplete="off"></label>
+    <fieldset>
+      <legend>I am the…</legend>
+      <label><input type="radio" name="role" value="operator" checked> Remote operator</label>
+      <label><input type="radio" name="role" value="robot"> Robot (screen in the room)</label>
+    </fieldset>
+    <button type="submit">Join</button>
+  </form>
+
+  <main id="session" hidden>
+    <p id="status" role="status" aria-live="polite">Waiting for the other side…</p>
+    <div class="videos">
+      <video id="remote" autoplay playsinline aria-label="Other side's video"></video>
+      <video id="self" autoplay playsinline muted aria-label="Your video"></video>
+    </div>
+
+    <section id="operator-panel" hidden aria-label="Operator controls">
+      <div class="row">
+        <button id="bid" class="primary" aria-keyshortcuts="B">✋ I'd like to speak <kbd>B</kbd></button>
+        <span class="meter-wrap">
+          <label for="mic">Your mic level</label>
+          <meter id="mic" min="0" max="1" low="0.08" optimum="0.3" value="0"></meter>
+          <span id="mic-hint" aria-live="polite"></span>
+        </span>
+      </div>
+      <div class="row" role="group" aria-label="Ask for a repair">
+        <button data-repair="audio" aria-keyshortcuts="H">🔊 Didn't hear <kbd>H</kbd></button>
+        <button data-repair="visibility" aria-keyshortcuts="V">👁 Can't see <kbd>V</kbd></button>
+        <button data-repair="reference" aria-keyshortcuts="R">❓ Which one? <kbd>R</kbd></button>
+      </div>
+      <h2>Live captions from the room</h2>
+      <ol id="captions" aria-live="polite" aria-label="Captions"></ol>
+    </section>
+
+    <section id="robot-panel" hidden aria-label="Room-side cues">
+      <div id="bid-banner" class="banner pulse" role="alert" hidden>
+        The remote participant would like to speak.
+        <button id="uptake">Go ahead</button>
+      </div>
+      <div id="repair-banner" class="banner warn" role="alert" hidden>
+        <span id="repair-text"></span>
+        <button id="repair-done">Done</button>
+      </div>
+      <label class="row"><input type="checkbox" id="caption-toggle"> Send live captions to the remote participant</label>
+    </section>
+
+    <p class="research">Researchers: <a id="log-link" href="#">download the session log (CSV)</a>, containing events only, no speech content.</p>
+  </main>
+</body>
+</html>
